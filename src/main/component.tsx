@@ -81,7 +81,13 @@ function MainComponent(
     return () => {
       pluginApi.setGenericContentItems([]);
     };
-  }, [canReadNotes, currentUser?.presenter, currentUser?.role, localeMessages.currentLocale]);
+  }, [
+    canReadNotes,
+    currentUser?.presenter,
+    currentUser?.role,
+    localeMessages.currentLocale,
+    localeMessages.messages,
+  ]);
 
   if (!popup.window || popup.window.closed) return null;
   const popupRoot = popup.window.document.getElementById('presentation-notes-popup-root');
